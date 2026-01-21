@@ -1,79 +1,56 @@
 'use client'
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
+
 import { useRouter } from 'next/navigation'
 import FlipHero from '@/components/FlipHero'
 import FlipSection from '@/components/FlipSection'
 import FlipGridSection from '@/components/FlipGridSection'
 import ProductGrid from '@/components/ProductGrid'
-import { authAPI } from '@/lib/api'
+import { authAPI, productAPI } from '@/lib/api'
 
 export default function Home() {
   const router = useRouter()
-  const [role, setRole] = useState(null)
-  const [loading, setLoading] = useState(true)
+  // const [role, setRole] = useState(null) // Removed to prevent blocking, will handle admin redirect silently or via middleware in future
+  const [electronicsProducts, setElectronicsProducts] = useState([])
+  const [loadingElectronics, setLoadingElectronics] = useState(true)
 
   useEffect(() => {
+    // 1. Check Role Asynchronously (Don't block UI)
     const checkUserRole = async () => {
       const token = localStorage.getItem('token')
-      if (!token) {
-        setRole('guest')
-        setLoading(false)
-        return
+      if (token) {
+        try {
+          const res = await authAPI.getUser()
+          if (res.data.role === 'admin') {
+            router.push('/admin/dashboard')
+          }
+        } catch (error) {
+          console.error('Failed to validate user role:', error)
+        }
       }
+    }
 
+    // 2. Fetch Data in Parallel
+    const fetchElectronics = async () => {
       try {
-        const res = await authAPI.getUser()
-        const userRole = res.data.role
-        setRole(userRole)
-      } catch (error) {
-        console.error('Failed to fetch user role:', error)
-        setRole('guest')
+        const res = await productAPI.getAll({ category: 'electronics', per_page: 10 })
+        const mapped = (res.data.data.data || []).map(p => ({
+          name: p.name,
+          img: p.images && p.images.length > 0 ? p.images[0] : '/images/placeholder.png',
+          price: `₹${p.price}`,
+          brand: p.brand
+        }))
+        setElectronicsProducts(mapped)
+      } catch (e) {
+        console.error("Failed to fetch electronics", e)
       } finally {
-        setLoading(false)
+        setLoadingElectronics(false)
       }
     }
 
     checkUserRole()
+    fetchElectronics()
   }, [])
-
-  const checkUserRole = async () => {
-    const token = localStorage.getItem('token')
-    if (!token) {
-      setRole('guest')
-      setLoading(false)
-      return
-    }
-
-    try {
-      const res = await authAPI.getUser()
-      const userRole = res.data.role
-      setRole(userRole)
-
-      // Redirect Admin to Dashboard
-      if (userRole === 'admin') {
-        router.push('/admin/dashboard')
-      }
-    } catch (error) {
-      console.error('Error fetching user role:', error)
-      setRole('guest')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-secondary flex justify-center items-center h-[calc(100vh-64px)]">
-        <div className="w-10 h-10 border-4 border-t-primary border-gray-200 rounded-full animate-spin"></div>
-      </div>
-    )
-  }
-
-  // If redirected, don't show content
-  if (role === 'admin') {
-    return null
-  }
 
   const beautyProducts = [
     { name: 'Mascara', img: '/images/prod_beauty_mascara.webp', price: 'From ₹399', brand: 'Lakme, Maybelline' },
@@ -95,7 +72,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-secondary font-sans text-sm">
-      {/* Main Content for Buyers/Guests */}
+      {/* Main Content for Buyers/Guests - Renders Immediately */}
       <main className="pb-8">
         {/* Main Layout */}
         <div className="p-2 space-y-2">
@@ -138,7 +115,13 @@ export default function Home() {
           {/* Best of Electronics */}
           <div className="flex gap-2">
             <div className="flex-1 w-0 min-w-0"> {/* Prevent overflow */}
-              <FlipSection title="Best of Electronics" />
+              {loadingElectronics ? (
+                <div className="bg-white p-4 h-[300px] flex items-center justify-center">
+                  <div className="text-gray-400">Loading Electronics...</div>
+                </div>
+              ) : (
+                <FlipSection title="Best of Electronics" products={electronicsProducts} linkText="VIEW ALL" />
+              )}
             </div>
             {/* Right Side Ad - Optional */}
             <div className="hidden xl:block w-[230px] flex-shrink-0 bg-white p-2 shadow-sm">

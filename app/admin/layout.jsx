@@ -1,7 +1,8 @@
-'use client'
 import { usePathname } from 'next/navigation'
-import FlipNav from '@/components/FlipNav'
-import AdminSidebar from '@/components/AdminSidebar'
+import dynamic from 'next/dynamic'
+
+const FlipNav = dynamic(() => import('@/components/FlipNav'))
+const AdminSidebar = dynamic(() => import('@/components/AdminSidebar'))
 
 export default function AdminLayout({ children }) {
     const pathname = usePathname()

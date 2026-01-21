@@ -57,9 +57,7 @@ export default function ProductCard({ product }) {
             </span>
           </div>
 
-          {product.seller && (
-            <p className="text-xs text-gray-500">Free delivery</p>
-          )}
+          <p className="text-xs text-gray-500">Free delivery</p>
         </div>
       </div>
     </Link>

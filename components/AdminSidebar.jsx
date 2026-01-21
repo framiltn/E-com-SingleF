@@ -8,7 +8,6 @@ export default function AdminSidebar() {
     const menuItems = [
         { id: 'dashboard', label: 'Overview', icon: '📊', href: '/admin/dashboard' },
         { id: 'users', label: 'User Management', icon: '👥', href: '/admin/users' },
-        { id: 'sellers', label: 'Seller Approvals', icon: '🏪', href: '/admin/sellers' },
         { id: 'products', label: 'Product Catalog', icon: '📦', href: '/admin/products' },
         { id: 'disputes', label: 'Dispute Resolution', icon: '⚖️', href: '/admin/disputes' },
         { id: 'cms', label: 'CMS / Content', icon: '📝', href: '/admin/cms' },

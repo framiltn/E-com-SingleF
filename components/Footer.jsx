@@ -7,7 +7,7 @@ export default function Footer() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
                     {/* About */}
                     <div>
-                        <h4 className="font-bold text-gray-400 mb-4 text-xs uppercase tracking-wide">About</h4>
+                        <h2 className="font-bold text-white mb-4 text-xs uppercase tracking-wide">About</h2>
                         <ul className="space-y-2">
                             <li><Link href="#" className="hover:underline">Contact Us</Link></li>
                             <li><Link href="#" className="hover:underline">About Us</Link></li>
@@ -19,7 +19,7 @@ export default function Footer() {
 
                     {/* Help */}
                     <div>
-                        <h4 className="font-bold text-gray-400 mb-4 text-xs uppercase tracking-wide">Help</h4>
+                        <h2 className="font-bold text-white mb-4 text-xs uppercase tracking-wide">Help</h2>
                         <ul className="space-y-2">
                             <li><Link href="#" className="hover:underline">Payments</Link></li>
                             <li><Link href="#" className="hover:underline">Shipping</Link></li>
@@ -31,7 +31,7 @@ export default function Footer() {
 
                     {/* Policy */}
                     <div>
-                        <h4 className="font-bold text-gray-400 mb-4 text-xs uppercase tracking-wide">Consumer Policy</h4>
+                        <h2 className="font-bold text-white mb-4 text-xs uppercase tracking-wide">Consumer Policy</h2>
                         <ul className="space-y-2">
                             <li><Link href="#" className="hover:underline">Cancellation & Returns</Link></li>
                             <li><Link href="#" className="hover:underline">Terms Of Use</Link></li>
@@ -44,7 +44,7 @@ export default function Footer() {
 
                     {/* Social */}
                     <div>
-                        <h4 className="font-bold text-gray-400 mb-4 text-xs uppercase tracking-wide">Social</h4>
+                        <h2 className="font-bold text-white mb-4 text-xs uppercase tracking-wide">Social</h2>
                         <ul className="space-y-2">
                             <li><Link href="#" className="hover:underline">Facebook</Link></li>
                             <li><Link href="#" className="hover:underline">Twitter</Link></li>
@@ -59,7 +59,7 @@ export default function Footer() {
                         <span className="font-bold italic">Marketplace</span>
                     </div>
                     <p>© 2024 Marketplace.com. All rights reserved.</p>
-                    <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/payment-method_69e7ec.svg" alt="Payments" className="h-4" />
+                    <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/payment-method_69e7ec.svg" alt="Payments" width="350" height="16" className="h-4 w-auto" />
                 </div>
             </div>
         </footer>

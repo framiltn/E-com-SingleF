@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import api from '@/lib/api'
-import Navbar from '@/components/Navbar'
+
 
 export default function ReviewsPage() {
   const [reviews, setReviews] = useState([])
@@ -12,7 +12,7 @@ export default function ReviewsPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Navbar />
+
       <div className="max-w-7xl mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold mb-8">My Reviews</h1>
         <div className="space-y-4">

@@ -40,7 +40,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-12">
+    <main className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full">
         <div className="card">
           <h1 className="text-3xl font-bold text-center mb-8">Sign Up</h1>
@@ -53,8 +53,9 @@ export default function RegisterPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-2">Full Name</label>
+              <label htmlFor="name" className="block text-sm font-medium mb-2">Full Name</label>
               <input
+                id="name"
                 type="text"
                 required
                 className="input-field"
@@ -64,8 +65,9 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-2">Email</label>
+              <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
               <input
+                id="email"
                 type="email"
                 required
                 className="input-field"
@@ -75,8 +77,9 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-2">Password</label>
+              <label htmlFor="password" className="block text-sm font-medium mb-2">Password</label>
               <input
+                id="password"
                 type="password"
                 required
                 minLength={8}
@@ -87,8 +90,9 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-2">Confirm Password</label>
+              <label htmlFor="password_confirmation" className="block text-sm font-medium mb-2">Confirm Password</label>
               <input
+                id="password_confirmation"
                 type="password"
                 required
                 className="input-field"
@@ -108,12 +112,12 @@ export default function RegisterPage() {
 
           <p className="text-center mt-6 text-gray-600">
             Already have an account?{' '}
-            <Link href="/login" className="text-primary font-semibold">
+            <Link href="/login" className="text-blue-600 font-bold hover:underline">
               Login
             </Link>
           </p>
         </div>
       </div>
-    </div>
+    </main>
   )
 }

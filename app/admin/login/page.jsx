@@ -40,10 +40,10 @@ export default function AdminLoginPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+        <main className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
             <div className="max-w-md w-full bg-white p-8 rounded shadow-md border-t-4 border-primary">
                 <h1 className="text-2xl font-bold text-center mb-2 text-gray-800">Admin Panel</h1>
-                <p className="text-center text-gray-500 mb-8 text-sm">Secure Login</p>
+                <p className="text-center text-gray-600 mb-8 text-sm">Secure Login</p>
 
                 {error && (
                     <div className="bg-red-50 text-red-600 p-3 rounded text-sm mb-6 border border-red-100">
@@ -53,8 +53,9 @@ export default function AdminLoginPage() {
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
+                        <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
                         <input
+                            id="email"
                             type="email"
                             required
                             className="w-full p-2 border border-gray-300 rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none transition"
@@ -65,8 +66,9 @@ export default function AdminLoginPage() {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+                        <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-1">Password</label>
                         <input
+                            id="password"
                             type="password"
                             required
                             className="w-full p-2 border border-gray-300 rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none transition"
@@ -86,11 +88,11 @@ export default function AdminLoginPage() {
                 </form>
 
                 <div className="mt-6 text-center">
-                    <Link href="/" className="text-xs text-gray-400 hover:text-gray-600">
+                    <Link href="/" className="text-xs text-gray-500 hover:text-gray-700">
                         ← Back to Marketplace
                     </Link>
                 </div>
             </div>
-        </div>
+        </main>
     )
 }

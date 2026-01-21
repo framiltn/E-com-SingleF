@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { wishlistAPI, cartAPI, getAssetUrl } from '@/lib/api'
-import Navbar from '@/components/Navbar'
+
 
 export default function WishlistPage() {
   const router = useRouter()
@@ -45,14 +45,14 @@ export default function WishlistPage() {
 
   if (loading) return (
     <div className="min-h-screen bg-gray-50">
-      <Navbar />
+
       <div className="max-w-7xl mx-auto px-4 py-12 text-center">Loading...</div>
     </div>
   )
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Navbar />
+
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <h1 className="text-3xl font-bold mb-8">My Wishlist</h1>

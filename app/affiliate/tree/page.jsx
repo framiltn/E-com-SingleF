@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { affiliateAPI } from '@/lib/api'
-import Navbar from '@/components/Navbar'
+
 
 export default function AffiliateTree() {
   const [tree, setTree] = useState(null)
@@ -22,7 +22,7 @@ export default function AffiliateTree() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Navbar />
+
       <div className="max-w-7xl mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold mb-8">Affiliate Tree</h1>
         <div className="card">

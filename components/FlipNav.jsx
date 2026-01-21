@@ -64,12 +64,13 @@ export default function FlipNav({ isAdmin = false }) {
                             <div className="bg-white rounded-[2px] shadow-sm flex items-center h-9">
                                 <input
                                     type="text"
+                                    aria-label="Search"
                                     placeholder="Search for products, brands and more"
                                     className="w-full h-full px-4 outline-none text-sm text-gray-700 placeholder-gray-400 bg-transparent"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                 />
-                                <button className="px-4 text-primary font-bold">
+                                <button aria-label="Search" className="px-4 text-primary font-bold">
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                     </svg>
@@ -84,14 +85,14 @@ export default function FlipNav({ isAdmin = false }) {
                     {isLoggedIn ? (
                         <div className="relative group cursor-pointer">
                             <button className="bg-white text-primary px-8 py-[5px] font-bold text-sm shadow-sm rounded-[2px] hover:bg-white/90 transition-colors">
-                                {userRole === 'admin' ? 'Admin' : userRole === 'seller' ? 'Seller' : 'My Account'}
+                                {userRole === 'admin' ? 'Admin' : 'My Account'}
                             </button>
                             {/* Dropdown Menu */}
                             {!isAdmin && (
                                 <div className="absolute top-full left-0 w-60 pt-2 hidden group-hover:block">
                                     <div className="bg-white shadow-lg rounded-[2px] overflow-hidden">
                                         <div className="py-2">
-                                            {(userRole === 'buyer' || userRole === 'seller') && (
+                                            {(userRole === 'buyer') && (
                                                 <>
                                                     <Link href="/profile" className="block px-4 py-3 hover:bg-gray-50 text-sm border-b border-gray-100 flex items-center gap-2">
                                                         <span className="text-primary">👤</span> My Profile
@@ -132,26 +133,15 @@ export default function FlipNav({ isAdmin = false }) {
 
                     {!isAdmin && (
                         <>
-                            {userRole === 'buyer' ? (
-                                <Link href="/seller/apply" className="text-white font-bold text-sm flex items-center gap-2">
-                                    Become a Seller
-                                </Link>
-                            ) : userRole === 'seller' ? (
-                                <Link href="/seller/dashboard" className="text-white font-bold text-sm flex items-center gap-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                                        <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" />
-                                    </svg>
-                                    Seller Dashboard
-                                </Link>
-                            ) : null}
+
 
                             <div className="relative group">
-                                <span className="text-white font-bold text-sm cursor-pointer flex items-center gap-1">
+                                <button className="text-white font-bold text-sm cursor-pointer flex items-center gap-1">
                                     More
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 mt-1 transition-transform group-hover:-rotate-180" viewBox="0 0 20 20" fill="currentColor">
                                         <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
                                     </svg>
-                                </span>
+                                </button>
                                 <div className="absolute top-full right-0 w-48 pt-2 hidden group-hover:block">
                                     <div className="bg-white shadow-lg rounded-[2px] overflow-hidden py-2">
                                         <Link href="/notifications" className="block px-4 py-3 hover:bg-gray-50 text-sm text-gray-700 border-b border-gray-100">

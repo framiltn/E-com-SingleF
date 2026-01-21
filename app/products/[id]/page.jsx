@@ -211,20 +211,7 @@ export default function ProductDetailsPage({ params }) {
               <span className="text-sm">1 Year On Site Warranty</span>
             </div>
 
-            {/* Seller */}
-            <div className="flex gap-16 mb-8">
-              <span className="text-gray-500 font-medium w-24 flex-shrink-0">Seller</span>
-              <div className="text-sm">
-                <div className="font-medium text-primary flex items-center gap-2">
-                  {product.seller?.name || 'RetailNet'}
-                  <span className="bg-primary text-white text-[10px] px-1.5 rounded-full">4.9 ★</span>
-                </div>
-                <ul className="list-disc pl-4 mt-2 text-gray-600 space-y-1">
-                  <li>7 Days Replacement Policy</li>
-                  <li>GST invoice available</li>
-                </ul>
-              </div>
-            </div>
+
 
             {/* Product Description */}
             <div className="border border-gray-100 rounded-[2px] mb-8">
